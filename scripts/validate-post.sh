@@ -99,7 +99,11 @@ substitute_build() {
   # shellcheck disable=SC2064
   trap "rm -rf ${split_dir}" RETURN
 
-  yq -s "\"${split_dir}/doc_\" + (\$index | tostring)" "$input_file" >/dev/null
+  # yq refuses to write split files outside its working directory (absolute paths and `..` are
+  # rejected), so the split runs from inside split_dir with the input passed as an absolute path.
+  local input_path
+  input_path=$(realpath "$input_file")
+  (cd "${split_dir}" && yq -s '"doc_" + ($index | tostring)' "$input_path" >/dev/null)
 
   local doc substitute_disabled
   for doc in $(find "${split_dir}" -name 'doc_*.yml' | sort -V); do
