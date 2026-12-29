@@ -86,6 +86,7 @@ repos:
 | `env-file` | Environment file for variable substitution | _none_ | `ci/.env` |
 | `base-kustomization-file` | Base kustomization for post-build | _none_ | `ci/kustomization.yaml` |
 | `debug` | Enable debug output | `false` | `true` |
+| `github-token` | Token for GitHub releases API lookups when installing tools (Action only) | `${{ github.token }}` | `${{ secrets.MY_TOKEN }}` |
 
 ## How It Works
 

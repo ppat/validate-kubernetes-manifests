@@ -15,8 +15,16 @@ determine_url() {
   local asset_pattern="$3"
   local output
   output="$(mktemp -p "${TEMP_DIR}")"
+  # Unauthenticated API calls share a per-IP rate limit that busy CI runners exhaust (HTTP 403).
+  # The token goes in through a header file (removed with TEMP_DIR) so it stays out of the process list.
+  local auth_header=()
+  if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+    local header_file="${TEMP_DIR}/auth-header"
+    (umask 077 && printf 'Authorization: Bearer %s\n' "${GITHUB_TOKEN}" > "${header_file}")
+    auth_header=(-H "@${header_file}")
+  fi
   # shellcheck disable=SC2068,SC2086
-  curl ${CURL_FLAGS} "https://api.github.com/repos/${repository}/releases" -o "${output}"
+  curl ${CURL_FLAGS} "${auth_header[@]}" "https://api.github.com/repos/${repository}/releases" -o "${output}"
   jq -r \
     --arg version_pattern "$version_pattern" \
     --arg asset_pattern "$asset_pattern" \
