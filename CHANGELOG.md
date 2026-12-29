@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.1.15](https://github.com/ppat/validate-kubernetes-manifests/compare/v0.1.14...v0.1.15) (2026-12-29)
+
+
+### ✨ Features
+
+* update mikefarah/yq (v4.54.3 -&gt; v4.55.1) ([#140](https://github.com/ppat/validate-kubernetes-manifests/issues/140)) ([efd88fe](https://github.com/ppat/validate-kubernetes-manifests/commit/efd88fe5787de7b2ee0b36becd6b70db5e6d253c))
+
+
+### 🚀 Enhancements + Bug Fixes
+
+* authenticate GitHub releases API lookups when installing tools ([#146](https://github.com/ppat/validate-kubernetes-manifests/issues/146)) ([69a39ef](https://github.com/ppat/validate-kubernetes-manifests/commit/69a39efebe9eb23c4792249257cf8816bdeab771))
+* split documents from inside the temp dir so yq accepts the output paths ([#144](https://github.com/ppat/validate-kubernetes-manifests/issues/144)) ([66002df](https://github.com/ppat/validate-kubernetes-manifests/commit/66002df6843fb883374cdef409e9e31b416ec6ea))
+* update fluxcd/flux2 (v2.10.1 -&gt; v2.10.2) ([#137](https://github.com/ppat/validate-kubernetes-manifests/issues/137)) ([aa23478](https://github.com/ppat/validate-kubernetes-manifests/commit/aa2347867483cd3c91944dfed43693b7d5788431))
+
 ## [0.1.14](https://github.com/ppat/validate-kubernetes-manifests/compare/v0.1.13...v0.1.14) (2026-11-24)
 
 
